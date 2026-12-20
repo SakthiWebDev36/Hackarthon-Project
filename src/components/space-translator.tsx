@@ -903,14 +903,7 @@ export function SpaceTranslator({
                             )}
 
                             {/* Action footer: Listen / Copy / Quiz Me */}
-                            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[oklch(0.80_0.14_215/0.14)] pt-4">
-                              <span className="font-data text-xs text-[oklch(0.66_0.03_255)]">
-                                Ready ·{" "}
-                                {turn.response.usedFallback
-                                  ? "Grounded demo mode"
-                                  : "Live Gemini synthesis"}
-                              </span>
-
+                            <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-[oklch(0.80_0.14_215/0.14)] pt-4">
                               <div className="flex flex-wrap items-center gap-2">
                                 <button
                                   type="button"
