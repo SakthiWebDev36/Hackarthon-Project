@@ -104,6 +104,36 @@ h3,
   outline-offset: 2px;
 }
 
+.chatbox-shell {
+  background: linear-gradient(
+    120deg,
+    oklch(0.8 0.15 215 / 0.35),
+    oklch(0.64 0.21 295 / 0.22),
+    oklch(0.8 0.15 215 / 0.18)
+  );
+  box-shadow: 0 20px 60px -24px oklch(0.8 0.15 215 / 0.28);
+  transition: background 220ms ease, box-shadow 220ms ease;
+}
+
+.chatbox-shell:focus-within {
+  background: linear-gradient(
+    120deg,
+    oklch(0.84 0.15 215 / 0.9),
+    oklch(0.68 0.2 295 / 0.55),
+    oklch(0.82 0.15 215 / 0.85)
+  );
+  box-shadow:
+    0 0 0 1px oklch(0.82 0.15 215 / 0.35),
+    0 0 42px -10px oklch(0.8 0.15 215 / 0.58),
+    0 20px 60px -24px oklch(0.8 0.15 215 / 0.45);
+}
+
+.chatbox-input:focus,
+.chatbox-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

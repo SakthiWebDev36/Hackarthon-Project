@@ -974,12 +974,7 @@ export function SpaceTranslator({
         <motion.div
           layout
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-[26px] p-[1px]"
-          style={{
-            background:
-              "linear-gradient(120deg, oklch(0.80 0.15 215 / 0.45), oklch(0.64 0.21 295 / 0.28), oklch(0.80 0.15 215 / 0.22))",
-            boxShadow: "0 20px 60px -24px oklch(0.80 0.15 215 / 0.35)",
-          }}
+          className="chatbox-shell relative rounded-[26px] p-[1.5px]"
         >
           <form
             onSubmit={handleSubmit}
@@ -1029,7 +1024,7 @@ export function SpaceTranslator({
                     : "Ask a question, paste a link, or attach a photo..."
                 }
                 aria-label="Ask Cosmora about space"
-                className="order-first w-full basis-full min-w-0 bg-transparent px-3 pt-2.5 pb-2 text-[15px] text-white placeholder:text-[oklch(0.58_0.025_255)] focus:outline-none sm:order-none sm:w-auto sm:basis-auto sm:flex-1 sm:px-1 sm:py-2.5"
+                className="chatbox-input order-first w-full basis-full min-w-0 bg-transparent px-3 pt-2.5 pb-2 text-[15px] text-white placeholder:text-[oklch(0.58_0.025_255)] focus:outline-none sm:order-none sm:w-auto sm:basis-auto sm:flex-1 sm:px-1 sm:py-2.5"
               />
 
               <button
