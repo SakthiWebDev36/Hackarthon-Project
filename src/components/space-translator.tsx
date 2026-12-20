@@ -643,7 +643,7 @@ export function SpaceTranslator({
                             <span>
                               {turn.status === "fetching"
                                 ? "Fetching source..."
-                                : "Translating jargon..."}
+                                : "Simplifying the science..."}
                             </span>
                           </div>
                           <span className="font-data text-[11px] uppercase tracking-wider text-[oklch(0.65_0.03_255)]">
@@ -1013,7 +1013,7 @@ export function SpaceTranslator({
               </div>
             )}
 
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:flex-nowrap sm:gap-2">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -1022,20 +1022,8 @@ export function SpaceTranslator({
                 className="sr-only"
                 aria-label="Upload space photo"
               />
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                title="Upload space photo"
-                aria-label="Attach a space photo"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[oklch(0.74_0.03_255)] transition-colors hover:bg-white/8 hover:text-[oklch(0.80_0.15_215)]"
-              >
-                {attachedImage ? (
-                  <ImagePlus className="h-4 w-4 text-[oklch(0.80_0.15_215)]" />
-                ) : (
-                  <Paperclip className="h-4 w-4" />
-                )}
-              </button>
 
+              {/* Full-width typing row on mobile, inline flex-1 on desktop */}
               <input
                 type="text"
                 value={input}
@@ -1045,19 +1033,33 @@ export function SpaceTranslator({
                     ? "Listening... ask your space question"
                     : hasTurns
                     ? "Ask a follow-up question..."
-                    : "Ask a question, paste a NASA/NOAA/ESA link, or attach a photo..."
+                    : "Ask a question, paste a link, or attach a photo..."
                 }
                 aria-label="Ask Cosmora about space"
-                className="min-w-0 flex-1 bg-transparent py-2.5 text-sm sm:text-[15px] text-white placeholder:text-[oklch(0.58_0.025_255)] focus:outline-none"
+                className="order-first w-full basis-full min-w-0 bg-transparent px-3 pt-2.5 pb-2 text-[15px] text-white placeholder:text-[oklch(0.58_0.025_255)] focus:outline-none sm:order-none sm:w-auto sm:basis-auto sm:flex-1 sm:px-1 sm:py-2.5"
               />
 
-              {/* Regional language selector (chatbox only) */}
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                title="Upload space photo"
+                aria-label="Attach a space photo"
+                className="order-1 sm:order-first inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[oklch(0.74_0.03_255)] transition-colors hover:bg-white/8 hover:text-[oklch(0.80_0.15_215)]"
+              >
+                {attachedImage ? (
+                  <ImagePlus className="h-4 w-4 text-[oklch(0.80_0.15_215)]" />
+                ) : (
+                  <Paperclip className="h-4 w-4" />
+                )}
+              </button>
+
+              {/* Regional language selector (compact on mobile, inline on desktop) */}
               <div
                 title="Output language"
-                className="relative inline-flex h-10 shrink-0 items-center rounded-lg border border-white/10 bg-black/35 px-2 transition-colors hover:border-[oklch(0.80_0.15_215/0.35)]"
+                className="order-2 relative inline-flex h-10 max-w-[146px] sm:max-w-[164px] shrink-0 items-center rounded-lg border border-white/10 bg-black/35 px-2 transition-colors hover:border-[oklch(0.80_0.15_215/0.35)]"
               >
                 <Globe
-                  className="mr-1 h-3.5 w-3.5 shrink-0 text-[oklch(0.80_0.15_215)]"
+                  className="mr-1.5 h-3.5 w-3.5 shrink-0 text-[oklch(0.80_0.15_215)]"
                   aria-hidden="true"
                 />
                 <label htmlFor="chat-language-select" className="sr-only">
@@ -1072,7 +1074,7 @@ export function SpaceTranslator({
                     writeCookie(CHAT_COOKIE_LANG, next);
                   }}
                   aria-label="Choose response language"
-                  className="font-data cursor-pointer bg-transparent pr-1 text-[11px] font-medium text-[oklch(0.88_0.02_255)] focus:outline-none"
+                  className="font-data w-full min-w-0 truncate cursor-pointer bg-transparent pr-1 text-[11px] font-medium text-[oklch(0.88_0.02_255)] focus:outline-none"
                 >
                   {CHAT_LANGUAGES.map((lang) => (
                     <option
@@ -1086,13 +1088,16 @@ export function SpaceTranslator({
                 </select>
               </div>
 
+              {/* Push mic & send to right edge on mobile */}
+              <div className="order-3 flex-1 sm:hidden" aria-hidden="true" />
+
               <button
                 type="button"
                 onClick={handleVoiceToggle}
                 title={listening ? "Stop voice input" : "Ask by voice"}
                 aria-label={listening ? "Stop listening" : "Speak question"}
                 className={cn(
-                  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors",
+                  "order-4 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors",
                   listening
                     ? "bg-red-500/20 text-red-300"
                     : "text-[oklch(0.74_0.03_255)] hover:bg-white/8 hover:text-[oklch(0.80_0.15_215)]"
@@ -1119,7 +1124,7 @@ export function SpaceTranslator({
                     : undefined
                 }
                 aria-label="Send prompt"
-                className="group relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#010919] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(0.80_0.15_215)] disabled:cursor-not-allowed disabled:opacity-40"
+                className="order-5 group relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#010919] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(0.80_0.15_215)] disabled:cursor-not-allowed disabled:opacity-40"
                 style={{
                   background:
                     "linear-gradient(135deg, #c8f7ff 0%, #00d5f9 55%, #38bdf8 100%)",
