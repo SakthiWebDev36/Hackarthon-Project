@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#071a33" />
+      <stop offset="100%" stop-color="#010612" />
+    </radialGradient>
+    <radialGradient id="core" cx="45%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#e8fcff" />
+      <stop offset="40%" stop-color="#4fe4ff" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00d5f9" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#00d5f9" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#00d5f9" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="orbit" x1="14" y1="86" x2="106" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7beeff" />
+      <stop offset="50%" stop-color="#00d5f9" />
+      <stop offset="100%" stop-color="#7beeff" />
+    </linearGradient>
+  </defs>
+
+  <rect width="120" height="120" rx="28" fill="url(#bg)" />
+  <circle cx="60" cy="60" r="46" fill="url(#aura)" />
+  <circle cx="60" cy="60" r="28" stroke="#78e0ff" stroke-opacity="0.38" stroke-width="1.5" />
+
+  <line x1="60" y1="14" x2="60" y2="106" stroke="#78e0ff" stroke-opacity="0.4" stroke-width="1.4" />
+  <line x1="22" y1="60" x2="98" y2="60" stroke="#78e0ff" stroke-opacity="0.4" stroke-width="1.4" />
+
+  <circle cx="60" cy="14" r="2.8" fill="#7beeff" />
+  <circle cx="60" cy="106" r="2.8" fill="#7beeff" />
+  <circle cx="22" cy="60" r="2.6" fill="#7beeff" />
+  <circle cx="98" cy="60" r="2.6" fill="#7beeff" />
+
+  <circle cx="60" cy="60" r="15.5" fill="url(#core)" />
+
+  <path
+    d="M52 67 C34 78 19 84 16 78 C12 71 29 54 55 41 C81 28 104 24 108 32 C111 39 97 53 74 66"
+    stroke="url(#orbit)"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <circle cx="97" cy="29" r="5" fill="#d8faff" />
+</svg>
